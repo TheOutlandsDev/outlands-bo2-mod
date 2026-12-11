@@ -28,6 +28,7 @@ AI_FILES = {"README.md", "Dockerfile", "Modelfile", "bridge.py", "tests/test_bri
 AI_FILES |= {"bot_settings.py", "bot_settings.json", "tests/test_bot_settings.py", "rivals.py", "rival_profiles.json", "tests/test_rivals.py"}
 AI_FILES |= {"camo_challenge.py", "tests/test_camo_challenge.py", "challenge_native.py", "tests/test_challenge_native.py", "challenge_delivery.py", "tests/test_challenge_delivery.py"}
 HOST_FILES |= {"live_audit.py", "network_watch.py", "challenge_adapter.gsc", "challenge_probe.gsc", "challenge_verify.py"}
+HOST_FILES |= {"daily_restart.py", "outlands-t6-restart.service", "outlands-t6-restart.timer"}
 TOOL_FILES = {"dashboard_fixture.py", "build_release.py", "client_settings.py", "install_files.py", "play_lan_windows.ps1",
               "preflight.py", "setup_client.py", "windows_client.ps1", "content_inventory.py", "contract_rules.py", "validate_system.py"}
 TEST_FILES = {"test_quality_verify.py", "test_loadout_verify.py", "test_streak_verify.py", "test_human_verify.py", "test_client_setup.py", "test_host_setup.py", "test_host_state.py", "test_release.py",
@@ -41,6 +42,7 @@ DOC_FILES.add("DLC-READINESS.md")
 DOC_FILES.add("CHALLENGES.md")
 DOC_FILES.add("SERVER-STATUS.md")
 TEST_FILES |= {"test_career_dashboard.cjs", "test_live_audit.py", "test_network_watch.py", "test_challenge_verify.py", "test_menu_preview.py", "test_account_challenges.py", "test_account_challenge_service.py"}
+TEST_FILES.add("test_daily_restart.py")
 WORKFLOW_FILES = {"ci.yml", "release.yml"}
 STORAGE_FILES = {"storage/t6/outlands_t6.cfg", "storage/t6/gamesettings/outlands_tdm.cfg",
                  "storage/t6/gamesettings/outlands_dm.cfg", "storage/t6/gamesettings/outlands_ctf.cfg",

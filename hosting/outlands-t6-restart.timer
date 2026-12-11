@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily Outlands BO2 maintenance window
+
+[Timer]
+OnCalendar=*-*-* 04:30:00 America/New_York
+AccuracySec=1s
+Persistent=false
+
+[Install]
+WantedBy=timers.target
