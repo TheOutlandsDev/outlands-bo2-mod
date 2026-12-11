@@ -261,6 +261,50 @@ Copy `.env.example` to `.env` for supported host/port overrides. The defaults us
 LAN mode and a pinned Tailscale image. Keep actual addresses, credentials,
 private build paths and generated logs out of the public repository.
 
+### Daily idle-only restart
+
+On Linux with systemd and Docker access, run the read-only check from the
+mod checkout before enabling the timer.
+
+```sh
+python3 -B hosting/daily_restart.py
+```
+
+The timer runs at 4:30 a.m. New York time. The job requires five minutes of
+native telemetry reporting zero humans and confirms the current map, mode,
+and total population with the game's local UDP query. It skips the window
+when players are present, observations are stale, or the game is unhealthy.
+A missed window waits until the next day. Set the schedule with a user
+`systemctl --user edit outlands-t6-restart.timer` override if needed.
+
+The job saves a private, rolling `pre-restart.tar.gz` with the active game
+configuration, game settings, native T6 state and rotation state under
+`~/.local/state/outlands-t6-maintenance/` by default. Keep regular full-volume
+backups as well. After validating the snapshot, the job rechecks occupancy
+and restarts only the T6 container. A player joining between the final check
+and the restart can still be interrupted. The job checks Docker health, the
+local game query, and advancing native telemetry on recovery. A verification
+failure marks the service failed for operator review.
+
+Install the user units from the mod checkout. The override points systemd at
+the checkout you intend to use.
+
+```sh
+unit_dir="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
+install -Dm644 hosting/outlands-t6-restart.service "$unit_dir/outlands-t6-restart.service"
+install -Dm644 hosting/outlands-t6-restart.timer "$unit_dir/outlands-t6-restart.timer"
+mkdir -p "$unit_dir/outlands-t6-restart.service.d"
+printf '[Service]\nWorkingDirectory=%s\n' "$PWD" \
+  > "$unit_dir/outlands-t6-restart.service.d/checkout.conf"
+systemctl --user daemon-reload
+systemctl --user enable --now outlands-t6-restart.timer
+systemctl --user list-timers outlands-t6-restart.timer
+journalctl --user -u outlands-t6-restart.service
+```
+
+Enable systemd user lingering on unattended hosts so the timer runs after
+logout. Disable the timer with `systemctl --user disable --now outlands-t6-restart.timer`.
+
 ## Optional authenticated online mode
 
 Online hosting is a separate choice. Obtain a dedicated key through

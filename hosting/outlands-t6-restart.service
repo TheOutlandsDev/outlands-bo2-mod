@@ -1,0 +1,11 @@
+[Unit]
+Description=Guarded Outlands BO2 game restart
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/outlands-bo2-mod
+ExecStart=/usr/bin/python3 -B hosting/daily_restart.py --apply
+StateDirectory=outlands-t6-maintenance
+StateDirectoryMode=0700
+UMask=0077
+TimeoutStartSec=7min
