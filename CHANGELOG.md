@@ -2,6 +2,10 @@
 
 ## Unreleased — documentation and release-source update
 
+- Document the BO2 K3s daily restart at 4:30 a.m. Eastern, including the
+  idle-player check, verified maintenance snapshot, and Docker rollback if
+  recovery fails. The timer schedule is verified. Production client join
+  and scheduled K3s restart validation are pending.
 - Bound optional Ollama runtime memory by disabling the llama-server prompt
   cache and allowing no swap beyond its RAM limit in both hosting templates.
   Document fallback behavior, memory observation and client acceptance gates.
