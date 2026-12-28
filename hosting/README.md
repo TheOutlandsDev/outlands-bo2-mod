@@ -305,6 +305,27 @@ journalctl --user -u outlands-t6-restart.service
 Enable systemd user lingering on unattended hosts so the timer runs after
 logout. Disable the timer with `systemctl --user disable --now outlands-t6-restart.timer`.
 
+### Daily idle-only restart on K3s
+
+The K3s timer uses the same 4:30 a.m. schedule in `America/New_York`.
+A missed window waits until the next day. The timer can be enabled while
+Docker serves the game. The restart job skips until the K3s cutover has
+been confirmed with a successful client join.
+
+Before restarting, the job requires five minutes of fresh telemetry with no
+human players and cross-checks the current match with a native UDP query.
+It verifies a private maintenance snapshot and rechecks occupancy before
+stopping the game container. Keep a separate full game-data backup.
+
+K3s restarts the game container in the same Pod, which preserves the existing
+UDP handoff. The job checks that native queries respond, match telemetry
+advances, and the handoff is still in place. If recovery cannot be verified,
+the cutover controller stops the K3s writer before restoring Docker.
+A player who joins after the final occupancy check can still be interrupted.
+
+The timer schedule has been verified. The production client join and the
+first scheduled K3s restart still need end-to-end verification.
+
 ## Optional authenticated online mode
 
 Online hosting is a separate choice. Obtain a dedicated key through
